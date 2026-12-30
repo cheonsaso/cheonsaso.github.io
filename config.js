@@ -49,31 +49,31 @@
       'gift-money': {
         name: '경조사비(축의금·조의금) 올인원 엑셀',
         kmongUrl: 'TODO_KMONG_GIFT_MONEY_URL',
-        littlyUrl: 'https://litt.ly/cheonsaso',
+        littlyUrl: 'https://litt.ly/cheonsaso/sale/wXTQA6M',
         features: ['받은 내역·낸 내역·상호 대조 시트', '관계별 권장 금액 설정표', '답례 체크 · A4 인쇄 요약']
       },
       'margin': {
         name: '스마트스토어·쿠팡 마진정산 엑셀',
         kmongUrl: 'TODO_KMONG_MARGIN_URL',
-        littlyUrl: 'https://litt.ly/cheonsaso',
+        littlyUrl: 'https://litt.ly/cheonsaso/sale/DfDfz64',
         features: ['채널별 수수료율 설정 시트', '개당 순이익 · 손익분기 ROAS 자동 계산', '월별 정산장부 · 대시보드 차트']
       },
       'budget': {
         name: '2027 만년형 가계부·자산관리 엑셀',
         kmongUrl: 'TODO_KMONG_BUDGET_URL',
-        littlyUrl: 'https://litt.ly/cheonsaso',
+        littlyUrl: 'https://litt.ly/cheonsaso/sale/uejn6Ab',
         features: ['거래내역 1,000행 · 월별 자동 집계', '예산 초과 알림 · 고정비 구독 관리', '대시보드 차트 · 만년형(연도 변경 가능)']
       },
       'profit': {
         name: '자영업 손익·간편장부 엑셀',
         kmongUrl: 'TODO_KMONG_PROFIT_URL',
-        littlyUrl: 'https://litt.ly/cheonsaso',
+        littlyUrl: 'https://litt.ly/cheonsaso/sale/0ZD4KLd',
         features: ['월별 손익계산서(P&L) · 누적 순이익', '항목별 지출 비중 집계', '참고용 부가세·원천징수 추정 시트']
       },
       'inventory': {
         name: '엑셀 재고 입출고·발주알림',
         kmongUrl: 'TODO_KMONG_INVENTORY_URL',
-        littlyUrl: 'https://litt.ly/cheonsaso',
+        littlyUrl: 'https://litt.ly/cheonsaso/sale/pkA5GFy',
         features: ['품목 마스터 · 입출고 자동 집계', '안전재고 미달 시 발주필요 알림', '권장 발주수량 · 재고자산 평가액']
       }
     },
