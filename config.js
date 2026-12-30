@@ -24,10 +24,11 @@
     siteUrl: 'https://cheonsaso.github.io',
 
     // 뉴스레터(메일리 베이직 무료 플랜 기준으로 제작됨)
+    // 2026-12-30 개설 확인된 메일리 채널 주소(HTTP 200). 임의 하위 경로 없이 채널 대표 주소만 사용.
     newsletter: {
       name: '생활 세금·지원금 위클리',
-      subscribeUrl: 'TODO_NEWSLETTER_SUBSCRIBE_URL',
-      archiveUrl: 'TODO_NEWSLETTER_ARCHIVE_URL',
+      subscribeUrl: 'https://maily.so/cheonsaso',
+      archiveUrl: 'https://maily.so/cheonsaso',
       issueCount: '매주 수요일 아침'
     },
 
