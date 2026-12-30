@@ -1,0 +1,300 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>재고·발주 계산기 | 안전재고·재주문점·적정 발주량 자동 계산 | 천사소 계산소</title>
+  <meta name="description" content="일평균 판매량, 리드타임, 안전재고 일수, 현재고, 발주 주기를 입력하면 안전재고·재주문점(ROP)·적정 발주량을 박스 단위까지 바로 계산합니다. 품절 위험도 알려드립니다.">
+  <link rel="canonical" href="https://cheonsaso.github.io/inventory.html">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="ko_KR">
+  <meta property="og:site_name" content="천사소 계산소">
+  <meta property="og:title" content="재고·발주 계산기 | 안전재고·재주문점·적정 발주량">
+  <meta property="og:description" content="일평균 판매량과 리드타임으로 안전재고, 재주문점, 적정 발주량을 계산하는 셀러·소매점용 무료 도구.">
+  <meta property="og:url" content="https://cheonsaso.github.io/inventory.html">
+  <meta property="og:image" content="https://cheonsaso.github.io/assets/og-cover.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#2457d6">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="style.css">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    "name": "재고·발주 계산기",
+    "url": "https://cheonsaso.github.io/inventory.html",
+    "applicationCategory": "BusinessApplication",
+    "operatingSystem": "All",
+    "inLanguage": "ko-KR",
+    "description": "일평균 판매량·리드타임·안전재고 일수로 안전재고, 재주문점, 적정 발주량을 계산하는 무료 재고 계산기",
+    "offers": { "@type": "Offer", "price": "0", "priceCurrency": "KRW" }
+  }
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "안전재고와 재주문점은 어떻게 계산하나요?",
+        "acceptedAnswer": { "@type": "Answer", "text": "안전재고 = 일평균 판매량 × 안전재고 일수, 재주문점(ROP) = 일평균 판매량 × 리드타임 + 안전재고입니다. 현재고와 입고 예정 수량의 합이 재주문점 이하로 내려가면 발주 시점입니다." }
+      },
+      {
+        "@type": "Question",
+        "name": "적정 발주량은 어떻게 정하나요?",
+        "acceptedAnswer": { "@type": "Answer", "text": "적정 발주량 = 일평균 판매량 × (리드타임 + 발주 주기) + 안전재고 − (현재고 + 입고 예정)으로 계산하고, 발주 단위(박스·세트)로 올림합니다." }
+      },
+      {
+        "@type": "Question",
+        "name": "안전재고 일수는 얼마로 잡아야 하나요?",
+        "acceptedAnswer": { "@type": "Answer", "text": "판매 변동성과 리드타임 불확실성에 따라 다릅니다. 리드타임의 20~50% 수준이나 7~14일을 예시로 시작해 보고, 판매가 들쭉날쭉한 상품은 더 길게 잡으세요." }
+      }
+    ]
+  }
+  </script>
+  <script src="config.js" defer></script>
+  <script src="js/calc.js" defer></script>
+  <script src="js/ui.js" defer></script>
+  <script src="js/site.js" defer></script>
+  <script src="js/inventory.page.js" defer></script>
+</head>
+<body data-page="inventory">
+<a class="skip-link" href="#main">본문 바로가기</a>
+
+<header class="site-header">
+  <div class="container">
+    <a class="brand" href="index.html" aria-label="천사소 계산소 홈">
+      <span class="brand-mark" aria-hidden="true">계</span>
+      <span data-brand-name>천사소 계산소</span>
+    </a>
+    <nav class="site-nav" aria-label="주요 메뉴">
+      <a href="gift-money.html">경조사비</a>
+      <a href="margin.html">마진</a>
+      <a href="budget.html">가계부</a>
+      <a href="profit.html" class="nav-long">손익</a>
+      <a href="inventory.html" aria-current="page" class="nav-long">재고</a>
+      <a class="nav-newsletter" href="#newsletter" data-link="newsletter">무료 구독</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+  <div class="container">
+    <nav class="crumb" aria-label="현재 위치">
+      <ol>
+        <li><a href="index.html">홈</a></li>
+        <li aria-current="page">재고·발주 계산기</li>
+      </ol>
+    </nav>
+
+    <h1 class="page-title">재고·발주 계산기</h1>
+    <p class="lead">일평균 판매량과 리드타임만 알면 <strong>안전재고·재주문점(ROP)·적정 발주량</strong>을 계산해 드립니다. 지금 발주해야 하는지, 며칠 뒤에 발주하면 되는지 한눈에 확인하세요.</p>
+
+    <section class="calc-layout" aria-label="재고·발주 계산">
+      <div class="panel">
+        <h2>1. 판매·재고 조건을 입력하세요</h2>
+        <p class="panel-desc">숫자를 바꾸면 바로 다시 계산되고, 이 브라우저에 자동 저장됩니다.</p>
+
+        <div class="field-grid">
+          <div class="field">
+            <label for="iv-daily">일평균 판매량</label>
+            <div class="input-wrap has-unit"><input type="number" id="iv-daily" inputmode="decimal" min="0" step="0.1" value="8"><span class="unit">개</span></div>
+            <span class="hint">최근 30일 판매량 ÷ 30</span>
+          </div>
+          <div class="field">
+            <label for="iv-lead">리드타임 (발주 후 입고까지)</label>
+            <div class="input-wrap has-unit"><input type="number" id="iv-lead" inputmode="decimal" min="0" step="1" value="7"><span class="unit">일</span></div>
+          </div>
+          <div class="field">
+            <label for="iv-safety">안전재고 일수</label>
+            <div class="input-wrap has-unit"><input type="number" id="iv-safety" inputmode="decimal" min="0" step="1" value="7"><span class="unit">일</span></div>
+            <span class="hint">판매 변동이 크면 10~14일로 잡아 보세요.</span>
+          </div>
+          <div class="field">
+            <label for="iv-cycle">발주 주기 (한 번 발주로 버틸 기간)</label>
+            <div class="input-wrap has-unit"><input type="number" id="iv-cycle" inputmode="decimal" min="0" step="1" value="30"><span class="unit">일</span></div>
+          </div>
+          <div class="field">
+            <label for="iv-current">현재고</label>
+            <div class="input-wrap has-unit"><input type="number" id="iv-current" inputmode="numeric" min="0" step="1" value="60"><span class="unit">개</span></div>
+          </div>
+          <div class="field">
+            <label for="iv-incoming">입고 예정 수량 (이미 발주한 물량)</label>
+            <div class="input-wrap has-unit"><input type="number" id="iv-incoming" inputmode="numeric" min="0" step="1" value="0"><span class="unit">개</span></div>
+          </div>
+          <div class="field">
+            <label for="iv-pack">발주 단위 (박스·세트당 수량)</label>
+            <div class="input-wrap has-unit"><input type="number" id="iv-pack" inputmode="numeric" min="1" step="1" value="10"><span class="unit">개</span></div>
+            <span class="hint">1이면 낱개 단위로 발주합니다.</span>
+          </div>
+        </div>
+
+        <p class="form-error" id="iv-error" role="alert"></p>
+
+        <div class="inline-actions">
+          <button class="btn btn-outline btn-sm" type="button" id="iv-reset">입력 초기화</button>
+          <button class="btn btn-outline btn-sm" type="button" data-action="print">결과 인쇄</button>
+        </div>
+      </div>
+
+      <div class="panel panel-result" aria-live="polite">
+        <div class="result-head">
+          <span class="result-label">권장 발주 수량</span>
+          <span class="badge badge-warn" id="iv-status">발주 필요</span>
+        </div>
+        <p class="result-value is-warn" id="iv-order-qty">300개</p>
+        <p class="result-sub" id="iv-order-sub">발주 단위 10개 기준 30박스(세트) · 발주 후 약 45.0일분 확보</p>
+        <p class="result-sub" id="iv-timing">지금 바로 발주하세요.</p>
+        <p class="result-sub" id="iv-stockout-date">—</p>
+
+        <ul class="kpi-grid">
+          <li class="kpi">
+            <span class="k-label">안전재고</span>
+            <span class="k-value" id="iv-safety-stock">56개</span>
+            <span class="kpi-note" id="iv-safety-note">일평균 8개 × 7일분</span>
+          </li>
+          <li class="kpi">
+            <span class="k-label">재주문점 (ROP)</span>
+            <span class="k-value" id="iv-rop">112개</span>
+            <span class="kpi-note" id="iv-rop-note">일평균 × 리드타임 + 안전재고</span>
+          </li>
+          <li class="kpi">
+            <span class="k-label">현재고 + 입고 예정</span>
+            <span class="k-value" id="iv-available">60개</span>
+            <span class="kpi-note" id="iv-available-note">현재고 60개 + 입고 예정 0개</span>
+          </li>
+          <li class="kpi">
+            <span class="k-label">목표 재고</span>
+            <span class="k-value" id="iv-target-stock">352개</span>
+            <span class="kpi-note" id="iv-target-note">리드타임 + 발주 주기 30일분 + 안전재고</span>
+          </li>
+          <li class="kpi">
+            <span class="k-label">소진 예상 기간</span>
+            <span class="k-value" id="iv-stock-days">7.5일</span>
+            <span class="kpi-note" id="iv-stock-days-note">현재고+입고예정 ÷ 일평균 판매량</span>
+          </li>
+        </ul>
+
+        <div class="breakdown">
+          <h3>계산 과정</h3>
+          <ul id="iv-breakdown"></ul>
+        </div>
+
+        <p class="note-box">안전재고 일수와 발주 주기는 상품·공급처 사정에 맞게 조정하세요. 리드타임이 들쭉날쭉한 공급처라면 실제 최대 리드타임을 넣는 것이 안전합니다.</p>
+      </div>
+    </section>
+
+    <section class="section" aria-labelledby="how-title">
+      <h2 class="section-title" id="how-title">이렇게 계산합니다</h2>
+      <div class="card">
+        <ul>
+          <li><strong>안전재고</strong> = 일평균 판매량 × 안전재고 일수 (올림)</li>
+          <li><strong>재주문점(ROP)</strong> = 일평균 판매량 × 리드타임 + 안전재고 (올림) &nbsp;— 현재고 + 입고 예정이 이 값 이하이면 발주</li>
+          <li><strong>목표 재고</strong> = 일평균 판매량 × (리드타임 + 발주 주기) + 안전재고</li>
+          <li><strong>적정 발주량</strong> = 목표 재고 − (현재고 + 입고 예정) &nbsp;— 발주 단위로 올림</li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="section" aria-labelledby="faq-title">
+      <h2 class="section-title" id="faq-title">자주 묻는 질문</h2>
+      <div class="faq">
+        <details>
+          <summary>안전재고와 재주문점은 어떻게 계산하나요?</summary>
+          <p>안전재고 = 일평균 판매량 × 안전재고 일수, 재주문점(ROP) = 일평균 판매량 × 리드타임 + 안전재고입니다. 현재고와 입고 예정 수량의 합이 재주문점 이하로 내려가면 발주 시점입니다.</p>
+        </details>
+        <details>
+          <summary>적정 발주량은 어떻게 정하나요?</summary>
+          <p>일평균 판매량 × (리드타임 + 발주 주기) + 안전재고 − (현재고 + 입고 예정)으로 계산하고, 발주 단위(박스·세트)로 올림합니다.</p>
+        </details>
+        <details>
+          <summary>안전재고 일수는 얼마로 잡아야 하나요?</summary>
+          <p>판매 변동성과 리드타임 불확실성에 따라 다릅니다. 리드타임의 20~50% 수준이나 7~14일을 예시로 시작해 보고, 판매가 들쭉날쭉한 상품은 더 길게 잡으세요.</p>
+        </details>
+        <details>
+          <summary>품절 위험은 어떻게 판단하나요?</summary>
+          <p>현재고 + 입고 예정으로 버틸 수 있는 일수(소진 예상 기간)가 리드타임보다 짧으면 ‘품절 위험’으로 표시합니다. 이 경우 지금 발주해도 입고 전에 재고가 떨어질 수 있습니다.</p>
+        </details>
+      </div>
+    </section>
+
+    <section class="cta-stack" aria-label="더 받아보기">
+      <div class="cta-box excel" id="excel">
+        <div>
+          <span class="cta-kicker">EXCEL FULL VERSION</span>
+          <h2 class="cta-title">자동 저장 · 인쇄 · 차트 포함 엑셀 전체본 받기 (크몽 / 리틀리)</h2>
+          <p class="cta-desc">품목이 많아도 한 파일에서 관리하는 <strong>엑셀 재고 입출고·발주알림</strong>입니다. 입출고만 기록하면 현재고와 발주 필요 품목이 자동으로 표시됩니다.</p>
+          <ul class="cta-features">
+            <li>품목 마스터 · 입출고 자동 집계</li>
+            <li>안전재고 미달 시 발주필요 알림</li>
+            <li>권장 발주수량 · 재고자산 평가액</li>
+          </ul>
+        </div>
+        <div class="cta-actions">
+          <a class="btn btn-primary" href="#" data-link="product:inventory:kmong">크몽에서 엑셀 받기</a>
+          <a class="btn btn-outline" href="#" data-link="product:inventory:littly">리틀리에서 받기</a>
+        </div>
+      </div>
+
+      <div class="cta-box newsletter" id="newsletter">
+        <div>
+          <span class="cta-kicker">FREE NEWSLETTER</span>
+          <h2 class="cta-title">매주 정부지원금·세금 일정 무료 브리핑 받기</h2>
+          <p class="cta-desc"><strong><span data-newsletter-name>생활 세금·지원금 위클리</span></strong>가 매주 수요일 아침, 놓치기 쉬운 세금 신고 일정과 정부지원금·달라지는 제도를 공식 출처와 함께 짧게 정리해 보내드립니다.</p>
+          <ul class="cta-features">
+            <li>매주 1회 · 완전 무료</li>
+            <li>공식 출처 링크 포함</li>
+            <li>언제든 구독 해지</li>
+          </ul>
+        </div>
+        <div class="cta-actions">
+          <a class="btn btn-dark" href="#" data-link="newsletter">무료로 구독하기</a>
+          <a class="btn btn-outline btn-sm" href="#" data-link="newsletter:archive">지난 호 보기</a>
+        </div>
+      </div>
+
+      <div class="affiliate" data-coupang-box hidden>
+        <strong data-coupang-title>추천 상품</strong> · <a href="#" data-link="coupang:0">자세히 보기</a>
+        <span class="disclosure" data-coupang-disclosure></span>
+      </div>
+    </section>
+  </div>
+</main>
+
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div>
+        <a class="footer-brand" href="index.html">
+          <span class="brand-mark" aria-hidden="true">계</span>
+          <span data-brand-name>천사소 계산소</span>
+        </a>
+        <p class="footer-note">생활 속 돈 계산을 무료로 도와드립니다. 계산 결과는 참고용이며 법률·세무·투자 자문이 아닙니다.</p>
+      </div>
+      <div>
+        <h2>무료 계산기</h2>
+        <ul>
+          <li><a href="gift-money.html">경조사비 계산기</a></li>
+          <li><a href="margin.html">마진율 계산기</a></li>
+          <li><a href="budget.html">가계부·저축 시뮬레이터</a></li>
+          <li><a href="profit.html">자영업 손익 계산기</a></li>
+          <li><a href="inventory.html">재고·발주 계산기</a></li>
+        </ul>
+      </div>
+      <div>
+        <h2>더 알아보기</h2>
+        <ul>
+          <li><a href="#excel" data-link="littly:store">리틀리 스토어</a></li>
+          <li><a href="#newsletter" data-link="newsletter">뉴스레터 구독</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© <span data-year>2026</span> <span data-brand-name>천사소 계산소</span>. All rights reserved.</span>
+      <span>계산 결과는 참고용 정보이며, 세무·법률 신고를 대신하지 않습니다.</span>
+    </div>
+  </div>
+</footer>
+</body>
+</html>

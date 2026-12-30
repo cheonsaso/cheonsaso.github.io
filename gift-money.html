@@ -1,0 +1,384 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>경조사비 계산기 | 축의금·조의금 권장 금액과 주고받은 차액 | 천사소 계산소</title>
+  <meta name="description" content="관계, 행사(결혼·장례·돌잔치), 식사 여부, 동반 인원을 고르면 축의금·조의금 권장 금액을 바로 계산합니다. 받은 돈과 낸 돈을 이름별로 대조해 차액도 확인하세요. 무료, 회원가입 없음.">
+  <link rel="canonical" href="https://cheonsaso.github.io/gift-money.html">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="ko_KR">
+  <meta property="og:site_name" content="천사소 계산소">
+  <meta property="og:title" content="경조사비 계산기 | 축의금·조의금 권장 금액과 차액 계산">
+  <meta property="og:description" content="관계·식사 여부·동반 인원으로 축의금·조의금 권장 금액을 확인하고, 받은 돈과 낸 돈의 차액까지 한 번에 계산하세요.">
+  <meta property="og:url" content="https://cheonsaso.github.io/gift-money.html">
+  <meta property="og:image" content="https://cheonsaso.github.io/assets/og-cover.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#2457d6">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="style.css">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    "name": "경조사비 계산기",
+    "url": "https://cheonsaso.github.io/gift-money.html",
+    "applicationCategory": "FinanceApplication",
+    "operatingSystem": "All",
+    "inLanguage": "ko-KR",
+    "description": "관계·행사·식사 여부·동반 인원으로 축의금·조의금 권장 금액을 계산하고 받은 돈과 낸 돈의 차액을 대조하는 무료 계산기",
+    "offers": { "@type": "Offer", "price": "0", "priceCurrency": "KRW" }
+  }
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "축의금·조의금 얼마가 적당한가요?",
+        "acceptedAnswer": { "@type": "Answer", "text": "정해진 정답은 없습니다. 관계와 행사 종류, 식사 여부, 동반 인원을 기준으로 한 참고 금액을 계산해 드립니다. 가까운 사이일수록, 함께 식사한다면 더 높게 잡는 편입니다." }
+      },
+      {
+        "@type": "Question",
+        "name": "식사를 하지 않으면 얼마나 줄이나요?",
+        "acceptedAnswer": { "@type": "Answer", "text": "결혼·돌잔치는 식사 미포함 시 기준액의 80%로 계산합니다. 장례(조의금)는 식사 여부와 관계없이 기준액을 유지합니다." }
+      },
+      {
+        "@type": "Question",
+        "name": "받은 돈과 낸 돈을 비교할 수 있나요?",
+        "acceptedAnswer": { "@type": "Answer", "text": "네. 아래 '받은 돈·낸 돈 대조' 표에 상대방 이름과 받은 금액, 낸 금액을 입력하면 총 받은 금액, 총 낸 금액, 차액과 이름별 차액을 자동으로 계산합니다." }
+      }
+    ]
+  }
+  </script>
+  <script src="config.js" defer></script>
+  <script src="js/calc.js" defer></script>
+  <script src="js/ui.js" defer></script>
+  <script src="js/site.js" defer></script>
+  <script src="js/gift-money.page.js" defer></script>
+</head>
+<body data-page="gift-money">
+<a class="skip-link" href="#main">본문 바로가기</a>
+
+<header class="site-header">
+  <div class="container">
+    <a class="brand" href="index.html" aria-label="천사소 계산소 홈">
+      <span class="brand-mark" aria-hidden="true">계</span>
+      <span data-brand-name>천사소 계산소</span>
+    </a>
+    <nav class="site-nav" aria-label="주요 메뉴">
+      <a href="gift-money.html" aria-current="page">경조사비</a>
+      <a href="margin.html">마진</a>
+      <a href="budget.html">가계부</a>
+      <a href="profit.html" class="nav-long">손익</a>
+      <a href="inventory.html" class="nav-long">재고</a>
+      <a class="nav-newsletter" href="#newsletter" data-link="newsletter">무료 구독</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+  <div class="container">
+    <nav class="crumb" aria-label="현재 위치">
+      <ol>
+        <li><a href="index.html">홈</a></li>
+        <li aria-current="page">경조사비 계산기</li>
+      </ol>
+    </nav>
+
+    <h1 class="page-title">경조사비 계산기</h1>
+    <p class="lead">결혼·장례·돌잔치에 얼마를 내야 할지 고민될 때, 관계와 식사 여부만 고르면 <strong>축의금·조의금 권장 금액</strong>이 바로 나옵니다. 받은 돈과 낸 돈을 적으면 이름별 차액도 함께 정리해 드립니다.</p>
+
+    <!-- A. 권장 금액 -->
+    <section class="calc-layout" aria-label="경조사비 권장 금액 계산">
+      <div class="panel">
+        <h2>1. 관계와 상황을 골라 주세요</h2>
+        <p class="panel-desc">값을 바꾸면 결과가 즉시 다시 계산되고, 이 브라우저에 자동 저장됩니다.</p>
+
+        <div class="field-grid">
+          <div class="field">
+            <label for="gm-relation">상대방과의 관계</label>
+            <select id="gm-relation">
+              <option value="colleague" selected>직장 동료</option>
+              <option value="friend">친구 · 동창</option>
+              <option value="bestfriend">절친한 친구</option>
+              <option value="closefamily">가까운 친척</option>
+              <option value="farfamily">먼 친척</option>
+              <option value="senior">상사 · 선배</option>
+              <option value="junior">후배 · 부하직원</option>
+              <option value="neighbor">이웃 · 지인</option>
+            </select>
+          </div>
+
+          <div class="field">
+            <label for="gm-event">행사 종류</label>
+            <select id="gm-event">
+              <option value="wedding" selected>결혼 (축의금)</option>
+              <option value="funeral">장례 (조의금)</option>
+              <option value="dol">돌잔치 (축의금)</option>
+            </select>
+          </div>
+
+          <div class="field">
+            <label for="gm-meal">식사 여부</label>
+            <select id="gm-meal">
+              <option value="yes" selected>식사 포함 (예식·식당 참석)</option>
+              <option value="no">식사 미포함 (축의만·방문만)</option>
+            </select>
+            <span class="hint">장례는 식사 여부와 관계없이 기준액을 유지합니다.</span>
+          </div>
+
+          <div class="field">
+            <label for="gm-attendees">함께 가는 인원</label>
+            <select id="gm-attendees">
+              <option value="1" selected>1명 (혼자)</option>
+              <option value="2">2명 (배우자·자녀 동반)</option>
+              <option value="3">3명 이상</option>
+            </select>
+            <span class="hint">2인은 1.5배, 3인 이상은 2배 기준입니다.</span>
+          </div>
+        </div>
+
+        <p class="form-error" id="gm-error" role="alert"></p>
+
+        <div class="inline-actions">
+          <button class="btn btn-outline btn-sm" type="button" id="gm-reset">입력 초기화</button>
+          <button class="btn btn-outline btn-sm" type="button" data-action="print">결과 인쇄</button>
+        </div>
+      </div>
+
+      <div class="panel panel-result" aria-live="polite">
+        <div class="result-head">
+          <span class="result-label">권장 금액</span>
+          <span class="badge badge-info">참고용</span>
+        </div>
+        <p class="result-value" id="gm-amount">70,000원</p>
+        <p class="result-sub" id="gm-scenario">직장 동료 · 결혼 (축의금) · 식사 포함 · 1인</p>
+        <p class="result-sub" id="gm-range">권장 범위 60,000원 ~ 80,000원</p>
+
+        <div class="breakdown">
+          <h3>계산 과정</h3>
+          <ol id="gm-breakdown"></ol>
+        </div>
+
+        <p class="note-box">지역·친분·물가에 따라 적정 금액은 달라집니다. 이 결과는 <strong>참고용</strong>이며, 봉투에는 감사한 마음을 함께 전하세요.</p>
+      </div>
+    </section>
+
+    <!-- B. 받은 돈 / 낸 돈 대조 -->
+    <section class="section" aria-labelledby="ledger-title">
+      <h2 class="section-title" id="ledger-title">2. 받은 돈 · 낸 돈 대조하기</h2>
+      <p class="section-desc">상대방 이름과 금액을 입력하면 총 받은 금액·총 낸 금액·차액을 계산하고, 이름별로 누구에게서 받고 누구에게 냈는지 정리해 줍니다. (최대 6명, 빈 칸은 무시됩니다)</p>
+
+      <div class="panel">
+        <div class="table-wrap">
+          <table>
+            <caption class="sr-only">받은 경조사비와 낸 경조사비를 이름별로 입력하는 표</caption>
+            <thead>
+              <tr>
+                <th scope="col">상대방 이름</th>
+                <th scope="col" class="num">받은 금액 (원)</th>
+                <th scope="col" class="num">낸 금액 (원)</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><input type="text" id="gl-name-1" aria-label="1번째 상대방 이름" placeholder="예: 김하늘" autocomplete="off"></td>
+                <td class="num"><input type="number" id="gl-recv-1" inputmode="numeric" min="0" step="10000" aria-label="1번째 받은 금액(원)" placeholder="0"></td>
+                <td class="num"><input type="number" id="gl-give-1" inputmode="numeric" min="0" step="10000" aria-label="1번째 낸 금액(원)" placeholder="0"></td>
+              </tr>
+              <tr>
+                <td><input type="text" id="gl-name-2" aria-label="2번째 상대방 이름" autocomplete="off"></td>
+                <td class="num"><input type="number" id="gl-recv-2" inputmode="numeric" min="0" step="10000" aria-label="2번째 받은 금액(원)" placeholder="0"></td>
+                <td class="num"><input type="number" id="gl-give-2" inputmode="numeric" min="0" step="10000" aria-label="2번째 낸 금액(원)" placeholder="0"></td>
+              </tr>
+              <tr>
+                <td><input type="text" id="gl-name-3" aria-label="3번째 상대방 이름" autocomplete="off"></td>
+                <td class="num"><input type="number" id="gl-recv-3" inputmode="numeric" min="0" step="10000" aria-label="3번째 받은 금액(원)" placeholder="0"></td>
+                <td class="num"><input type="number" id="gl-give-3" inputmode="numeric" min="0" step="10000" aria-label="3번째 낸 금액(원)" placeholder="0"></td>
+              </tr>
+              <tr>
+                <td><input type="text" id="gl-name-4" aria-label="4번째 상대방 이름" autocomplete="off"></td>
+                <td class="num"><input type="number" id="gl-recv-4" inputmode="numeric" min="0" step="10000" aria-label="4번째 받은 금액(원)" placeholder="0"></td>
+                <td class="num"><input type="number" id="gl-give-4" inputmode="numeric" min="0" step="10000" aria-label="4번째 낸 금액(원)" placeholder="0"></td>
+              </tr>
+              <tr>
+                <td><input type="text" id="gl-name-5" aria-label="5번째 상대방 이름" autocomplete="off"></td>
+                <td class="num"><input type="number" id="gl-recv-5" inputmode="numeric" min="0" step="10000" aria-label="5번째 받은 금액(원)" placeholder="0"></td>
+                <td class="num"><input type="number" id="gl-give-5" inputmode="numeric" min="0" step="10000" aria-label="5번째 낸 금액(원)" placeholder="0"></td>
+              </tr>
+              <tr>
+                <td><input type="text" id="gl-name-6" aria-label="6번째 상대방 이름" autocomplete="off"></td>
+                <td class="num"><input type="number" id="gl-recv-6" inputmode="numeric" min="0" step="10000" aria-label="6번째 받은 금액(원)" placeholder="0"></td>
+                <td class="num"><input type="number" id="gl-give-6" inputmode="numeric" min="0" step="10000" aria-label="6번째 낸 금액(원)" placeholder="0"></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="ledger-summary" aria-live="polite">
+          <div class="kpi">
+            <span class="k-label">총 받은 금액</span>
+            <span class="k-value" id="gl-total-recv">0원</span>
+          </div>
+          <div class="kpi">
+            <span class="k-label">총 낸 금액</span>
+            <span class="k-value" id="gl-total-give">0원</span>
+          </div>
+          <div class="kpi">
+            <span class="k-label">차액 (받은 − 낸)</span>
+            <span class="k-value" id="gl-diff">0원</span>
+            <span class="kpi-note" id="gl-diff-note">표에 내역을 입력해 보세요</span>
+          </div>
+        </div>
+
+        <p class="kpi-note" style="margin-top:10px;">입력 인원: <strong id="gl-count">0명</strong></p>
+        <ul class="ledger-list" id="gl-list" aria-live="polite">
+          <li class="empty">표에 이름과 받은 금액·낸 금액을 입력하면 이름별 차액이 여기에 표시됩니다.</li>
+        </ul>
+
+        <div class="inline-actions">
+          <button class="btn btn-outline btn-sm" type="button" id="gl-reset">입력 초기화</button>
+          <button class="btn btn-outline btn-sm" type="button" data-action="print">결과 인쇄</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- 참고 기준표 -->
+    <section class="section" aria-labelledby="table-title">
+      <h2 class="section-title" id="table-title">관계별 기준 금액표 (참고용)</h2>
+      <p class="section-desc">아래 기준액에 식사 여부(×0.8, 결혼·돌잔치)와 동반 인원(2인 ×1.5, 3인 이상 ×2)을 적용하고 1만 원 단위로 반올림합니다. 최소 권장액은 30,000원입니다.</p>
+      <div class="card">
+        <div class="table-wrap">
+          <table>
+            <caption class="sr-only">관계별 결혼·장례·돌잔치 기준 금액</caption>
+            <thead>
+              <tr>
+                <th scope="col">관계</th>
+                <th scope="col" class="num">결혼 (축의금)</th>
+                <th scope="col" class="num">장례 (조의금)</th>
+                <th scope="col" class="num">돌잔치</th>
+              </tr>
+            </thead>
+            <tbody id="gm-table-body"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" aria-labelledby="how-title">
+      <h2 class="section-title" id="how-title">이렇게 계산합니다</h2>
+      <div class="card">
+        <ol>
+          <li><strong>기준액</strong>을 관계·행사 표에서 고릅니다.</li>
+          <li>결혼·돌잔치에서 식사를 하지 않으면 기준액의 80%로 줄입니다. (장례는 식사 여부와 무관)</li>
+          <li>2명이 함께 가면 1.5배, 3명 이상이면 2배로 늘립니다.</li>
+          <li>1만 원 단위로 반올림하고, 최소 30,000원을 적용합니다. 권장 범위는 결과 ±10,000원입니다.</li>
+        </ol>
+      </div>
+    </section>
+
+    <section class="section" aria-labelledby="faq-title">
+      <h2 class="section-title" id="faq-title">자주 묻는 질문</h2>
+      <div class="faq">
+        <details>
+          <summary>축의금·조의금 얼마가 적당한가요?</summary>
+          <p>정해진 정답은 없습니다. 관계와 행사 종류, 식사 여부, 동반 인원을 기준으로 한 참고 금액을 계산해 드립니다. 가까운 사이일수록, 함께 식사한다면 더 높게 잡는 편입니다.</p>
+        </details>
+        <details>
+          <summary>식사를 하지 않으면 얼마나 줄이나요?</summary>
+          <p>결혼·돌잔치는 식사 미포함 시 기준액의 80%로 계산합니다. 장례(조의금)는 식사 여부와 관계없이 기준액을 유지합니다.</p>
+        </details>
+        <details>
+          <summary>받은 돈과 낸 돈을 비교할 수 있나요?</summary>
+          <p>네. 위의 ‘받은 돈·낸 돈 대조’ 표에 상대방 이름과 받은 금액, 낸 금액을 입력하면 총 받은 금액, 총 낸 금액, 차액과 이름별 차액을 자동으로 계산합니다.</p>
+        </details>
+        <details>
+          <summary>입력한 내용은 어디에 저장되나요?</summary>
+          <p>이 브라우저의 <strong>로컬 저장소(localStorage)</strong>에만 저장됩니다. 서버로 전송하지 않으며, ‘입력 초기화’를 누르면 바로 삭제됩니다.</p>
+        </details>
+      </div>
+    </section>
+
+    <!-- CTA -->
+    <section class="cta-stack" aria-label="더 받아보기">
+      <div class="cta-box excel" id="excel">
+        <div>
+          <span class="cta-kicker">EXCEL FULL VERSION</span>
+          <h2 class="cta-title">자동 저장 · 인쇄 · 차트 포함 엑셀 전체본 받기 (크몽 / 리틀리)</h2>
+          <p class="cta-desc">이 웹 계산기보다 더 많은 내역을 정리할 수 있는 <strong>경조사비(축의금·조의금) 올인원 엑셀</strong>입니다. 받은 내역·낸 내역·상호 대조와 대시보드 차트가 자동으로 집계됩니다.</p>
+          <ul class="cta-features">
+            <li>받은 내역·낸 내역·상호 대조 시트</li>
+            <li>관계별 금액 설정표</li>
+            <li>답례 체크 · A4 인쇄 요약</li>
+          </ul>
+        </div>
+        <div class="cta-actions">
+          <a class="btn btn-primary" href="#" data-link="product:gift-money:kmong">크몽에서 엑셀 받기</a>
+          <a class="btn btn-outline" href="#" data-link="product:gift-money:littly">리틀리에서 받기</a>
+        </div>
+      </div>
+
+      <div class="cta-box newsletter" id="newsletter">
+        <div>
+          <span class="cta-kicker">FREE NEWSLETTER</span>
+          <h2 class="cta-title">매주 정부지원금·세금 일정 무료 브리핑 받기</h2>
+          <p class="cta-desc"><strong><span data-newsletter-name>생활 세금·지원금 위클리</span></strong>가 매주 수요일 아침, 놓치기 쉬운 세금 신고 일정과 정부지원금·달라지는 제도를 공식 출처와 함께 짧게 정리해 보내드립니다.</p>
+          <ul class="cta-features">
+            <li>매주 1회 · 완전 무료</li>
+            <li>공식 출처 링크 포함</li>
+            <li>언제든 구독 해지</li>
+          </ul>
+        </div>
+        <div class="cta-actions">
+          <a class="btn btn-dark" href="#" data-link="newsletter">무료로 구독하기</a>
+          <a class="btn btn-outline btn-sm" href="#" data-link="newsletter:archive">지난 호 보기</a>
+        </div>
+      </div>
+
+      <div class="affiliate" data-coupang-box hidden>
+        <strong data-coupang-title>추천 상품</strong> · <a href="#" data-link="coupang:0">자세히 보기</a>
+        <span class="disclosure" data-coupang-disclosure></span>
+      </div>
+    </section>
+  </div>
+</main>
+
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div>
+        <a class="footer-brand" href="index.html">
+          <span class="brand-mark" aria-hidden="true">계</span>
+          <span data-brand-name>천사소 계산소</span>
+        </a>
+        <p class="footer-note">생활 속 돈 계산을 무료로 도와드립니다. 계산 결과는 참고용이며 법률·세무·투자 자문이 아닙니다.</p>
+      </div>
+      <div>
+        <h2>무료 계산기</h2>
+        <ul>
+          <li><a href="gift-money.html">경조사비 계산기</a></li>
+          <li><a href="margin.html">마진율 계산기</a></li>
+          <li><a href="budget.html">가계부·저축 시뮬레이터</a></li>
+          <li><a href="profit.html">자영업 손익 계산기</a></li>
+          <li><a href="inventory.html">재고·발주 계산기</a></li>
+        </ul>
+      </div>
+      <div>
+        <h2>더 알아보기</h2>
+        <ul>
+          <li><a href="#excel" data-link="littly:store">리틀리 스토어</a></li>
+          <li><a href="#newsletter" data-link="newsletter">뉴스레터 구독</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© <span data-year>2026</span> <span data-brand-name>천사소 계산소</span>. All rights reserved.</span>
+      <span>계산 결과는 참고용 정보이며, 세무·법률 신고를 대신하지 않습니다.</span>
+    </div>
+  </div>
+</footer>
+</body>
+</html>
